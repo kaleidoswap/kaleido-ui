@@ -45,6 +45,14 @@ export interface SwapInputCardProps {
   receiveAmount?: string | null
   receiveUnitLabel?: string
   receiveDisplayUnit?: AmountDisplayUnit
+  /**
+   * Makes "You Receive" an amount field: the text it holds. Pass it with
+   * `onReceiveInputChange`; without both the receive side only shows
+   * `receiveAmount`.
+   */
+  receiveInput?: string
+  /** Called as the receive amount is typed, when the field is editable. */
+  onReceiveInputChange?: (value: string) => void
   isLoadingQuote?: boolean
   quoteError?: string | null
   quoteRateText?: string | null
@@ -96,6 +104,8 @@ export function SwapInputCard({
   receiveAmount,
   receiveUnitLabel,
   receiveDisplayUnit,
+  receiveInput,
+  onReceiveInputChange,
   isLoadingQuote = false,
   quoteError,
   quoteRateText,
@@ -243,7 +253,18 @@ export function SwapInputCard({
               onChange={onToTickerChange}
             />
             <div className="min-w-0 flex-1 text-right">
-              {isLoadingQuote ? (
+              {onReceiveInputChange ? (
+                <input
+                  type="text"
+                  inputMode="decimal"
+                  aria-label="You receive"
+                  value={receiveInput ?? ''}
+                  maxLength={24}
+                  onChange={(event) => onReceiveInputChange(event.target.value)}
+                  placeholder="0"
+                  className="w-full min-w-0 border-none bg-transparent text-right text-headline font-bold tabular-nums text-brand placeholder:text-foreground/15 focus:outline-none"
+                />
+              ) : isLoadingQuote ? (
                 <div className="ml-auto h-8 w-28 animate-pulse rounded-lg bg-secondary/15" />
               ) : receiveAmount ? (
                 <span
