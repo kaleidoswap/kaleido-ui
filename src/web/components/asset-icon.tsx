@@ -4,6 +4,8 @@ import { protocolIcons } from '../assets/protocol-icons'
 import { cn } from '../utils/cn'
 
 interface AssetIconProps {
+  /** Small network glyph pinned to the icon's bottom-right corner. */
+  networkLogoSrc?: string
   ticker: string
   logoUri?: string
   /** CDN base URL for icon resolution (defaults to KaleidoSwap CDN) */
@@ -36,7 +38,24 @@ const LOCAL_ICONS: Record<string, string> = {
  * Renders a circular asset icon.
  * First checks local SVG map, then tries CDN, then placeholder.
  */
-export function AssetIcon({ ticker, logoUri, cdnBaseUrl, size = 40, className }: AssetIconProps) {
+export function AssetIcon({ networkLogoSrc, ...props }: AssetIconProps) {
+  if (!networkLogoSrc) return <BaseAssetIcon {...props} />
+  const badge = Math.max(12, Math.round((props.size ?? 40) * 0.4))
+  return (
+    <span className="relative inline-flex shrink-0">
+      <BaseAssetIcon {...props} />
+      <span
+        data-asset-network-badge=""
+        className="absolute -bottom-1 -right-1 flex items-center justify-center rounded-full bg-card ring-2 ring-card"
+        style={{ width: badge, height: badge }}
+      >
+        <img src={networkLogoSrc} alt="" className="h-full w-full rounded-full object-contain" />
+      </span>
+    </span>
+  )
+}
+
+function BaseAssetIcon({ ticker, logoUri, cdnBaseUrl, size = 40, className }: Omit<AssetIconProps, 'networkLogoSrc'>) {
   const normTicker = ticker.toUpperCase()
   const localIcon = LOCAL_ICONS[normTicker]
   const cdnUrl = useAssetIcon(ticker, cdnBaseUrl)

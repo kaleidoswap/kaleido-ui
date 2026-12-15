@@ -24,6 +24,8 @@ export interface ActivityListItem<TData = unknown> {
    * so the hop is legible without reading the label.
    */
   networkTo?: NetworkType
+  /** Network glyph on the collapsed card, independent of the expanded `network` subheader. */
+  networkBadge?: ReactNode
   label?: string
   data?: TData
 }
@@ -115,6 +117,7 @@ export function ActivityList<TData = unknown>({
           >
             <TransactionCard
               direction={item.direction}
+              networkBadge={item.networkBadge}
               status={item.status}
               displayAmount={item.displayAmount}
               unit={item.unit}

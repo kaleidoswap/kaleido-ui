@@ -47,6 +47,8 @@ export interface DepositGeneratedViewProps {
   setAmount: (value: string) => void
   setInvoiceStatus: (value: string | null) => void
   showQrNetworkBadge?: boolean
+  /** Local network artwork for the QR centre mark. */
+  qrLogoSrc?: string
   /**
    * @deprecated Done button removed in v0.1.8 per the v1.0.0 wallet redesign;
    * users navigate away via the standard back button. Prop kept for source
@@ -107,6 +109,7 @@ export function DepositGeneratedView({
   setAmount,
   setInvoiceStatus,
   showQrNetworkBadge = true,
+  qrLogoSrc,
   showRegenerate = true,
   onRegenerate,
 }: DepositGeneratedViewProps) {
@@ -200,7 +203,7 @@ export function DepositGeneratedView({
               <span>{net.label}</span>
             </div>
           )}
-          <QrCode value={address} size={188} />
+          <QrCode value={address} size={188} logoSrc={qrLogoSrc} />
           {isInvoicePaid && <PaidOverlay />}
           {loading && !isInvoicePaid && (
             // Loading scrim — sits over the QR while a fresh address/invoice
