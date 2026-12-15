@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { cn } from '../utils/cn'
 import { StatusIconBadge } from './status-icon-badge'
 import type { StatusType } from './status-badge'
@@ -22,6 +23,8 @@ export interface TransactionCardProps {
   timestamp: number
   onClick?: () => void
   className?: string
+  /** Network glyph shown next to the title. */
+  networkBadge?: ReactNode
 }
 
 export function TransactionCard({
@@ -34,6 +37,7 @@ export function TransactionCard({
   timestamp,
   onClick,
   className,
+  networkBadge,
 }: TransactionCardProps) {
   const isInbound = direction === 'inbound'
 
@@ -94,8 +98,11 @@ export function TransactionCard({
           }
         />
         <div className="flex flex-col">
-          <span className="font-bold text-sm tracking-wide text-foreground">
-            {isInbound ? 'Received' : 'Sent'}
+          <span className="flex items-center gap-1.5">
+            <span className="font-bold text-sm tracking-wide text-foreground">
+              {isInbound ? 'Received' : 'Sent'}
+            </span>
+            {networkBadge}
           </span>
           <span className="mt-1 text-tiny text-muted-foreground font-medium tracking-wide">
             {formatDate(timestamp)}

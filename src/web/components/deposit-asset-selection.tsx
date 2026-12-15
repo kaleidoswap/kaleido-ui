@@ -3,6 +3,7 @@ import { Button } from '../primitives/button'
 import { DotPagination } from '../primitives/dot-pagination'
 import { Icon } from '../primitives/icon'
 import { AssetIcon } from './asset-icon'
+import { protocolIcons } from '../assets/protocol-icons'
 import { BottomSheet } from './bottom-sheet'
 import { NetworkBadge } from './network-badge'
 import { LiquidNetworkIcon } from './network-icon'
@@ -24,6 +25,8 @@ export interface DepositSelectionAsset {
   precision?: number
   /** Account/protocol the asset lives on — drives the protocol badge in "Your assets". */
   accountId?: DepositAccountId
+  /** Token artwork; omitted falls back to AssetIcon's own resolution. */
+  icon?: string
   /** Spendable balance in raw (smallest) units; used for sorting and the right-aligned amount. */
   balance?: number
 }
@@ -33,6 +36,13 @@ const PROTOCOL_BADGE: Record<DepositAccountId, { label: string; className: strin
   SPARK: { label: 'Spark', className: 'bg-network-spark-chip text-network-spark-text' },
   ARKADE: { label: 'Arkade', className: 'bg-network-arkade-chip text-network-arkade-text' },
   LIQUID: { label: 'Liquid', className: 'bg-network-liquid-chip text-network-liquid-text' },
+}
+
+const PROTOCOL_ICON: Record<DepositAccountId, string | undefined> = {
+  RGB: protocolIcons.RGB20,
+  SPARK: protocolIcons.Spark,
+  ARKADE: protocolIcons.Arkade,
+  LIQUID: protocolIcons.Liquid,
 }
 
 function formatAssetBalance(asset: DepositSelectionAsset): string {
@@ -249,7 +259,13 @@ export function DepositAssetSelection<TView extends string = string>({
                       className="group flex w-full min-w-0 items-center gap-3 overflow-hidden rounded-2xl bg-white/3 px-4 py-3 text-sm transition-all hover:bg-accent"
                       onClick={() => onSelectAsset(asset)}
                     >
-                      <AssetIcon ticker={asset.ticker} size={40} className="flex-shrink-0" />
+                      <AssetIcon
+                        ticker={asset.ticker}
+                        logoUri={asset.icon}
+                        networkLogoSrc={asset.accountId ? PROTOCOL_ICON[asset.accountId] : undefined}
+                        size={40}
+                        className="flex-shrink-0"
+                      />
                       <div className="min-w-0 flex-1 text-left">
                         <div className="flex min-w-0 items-center gap-1.5">
                           <span className="truncate font-bold tracking-wide text-white transition-colors group-hover:text-primary/90">

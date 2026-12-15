@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { createPortal } from 'react-dom'
 import { AssetIcon } from './asset-icon'
+import { protocolIcons } from '../assets/protocol-icons'
 import { InlineSelector, type InlineSelectorOption } from './inline-selector'
 import { NetworkBadge, type NetworkType } from './network-badge'
 import { iconBadgeOverlayClass } from './status-icon-badge'
@@ -228,6 +229,8 @@ export function AssetSelector({
     options.find((option) => option.id === selectedKey) ??
     options.find((option) => option.ticker === selectedTicker)
   const selectedOptionId = selected?.id ?? selectedKey
+  const selectedNetworkIcon =
+    selected?.networkIconUrl || (selected?.network ? protocolIcons[selected.network] : undefined)
   const hasCategoryFilters = categories.length > 0
   const hasNetworkFilter = networks.length > 0
   const hasQuickAssets = quickAssets.length > 0
@@ -421,7 +424,8 @@ export function AssetSelector({
   ) => {
     const optionCategoryLabel =
       option.categoryLabel || (option.category ? categoryLabelById.get(option.category) : undefined)
-    const hasNetworkBadge = Boolean(option.networkIconUrl || option.networkTag)
+    const optionNetworkIcon = option.networkIconUrl || (option.network ? protocolIcons[option.network] : undefined)
+    const hasNetworkBadge = Boolean(optionNetworkIcon || option.networkTag)
 
     return (
       <span className="group flex w-full items-center gap-3 text-sm">
@@ -437,7 +441,7 @@ export function AssetSelector({
           />
           {hasNetworkBadge && (
             <NetworkMiniBadge
-              iconUrl={option.networkIconUrl}
+              iconUrl={optionNetworkIcon}
               label={option.networkTag?.label}
             />
           )}
@@ -519,9 +523,9 @@ export function AssetSelector({
             <>
               <span className="relative shrink-0">
                 <AssetIcon ticker={selected.ticker} logoUri={selected.icon} size={38} />
-                {selected.networkIconUrl || selected.networkTag ? (
+                {selectedNetworkIcon || selected.networkTag ? (
                   <NetworkMiniBadge
-                    iconUrl={selected.networkIconUrl}
+                    iconUrl={selectedNetworkIcon}
                     label={selected.networkTag?.label}
                   />
                 ) : (
@@ -569,7 +573,7 @@ export function AssetSelector({
                     {networkFilterButton ||
                       (selected && (
                         <div className="flex items-center gap-2 rounded-full bg-white/5 px-2.5 py-1">
-                          <AssetIcon ticker={selected.ticker} logoUri={selected.icon} size={18} />
+                          <AssetIcon ticker={selected.ticker} logoUri={selected.icon} networkLogoSrc={selectedNetworkIcon} size={18} />
                           <span className="text-tiny font-semibold text-white">
                             {selected.ticker}
                           </span>
@@ -668,7 +672,7 @@ export function AssetSelector({
             <span className="flex items-center gap-3">
               {selected ? (
                 <>
-                  <AssetIcon ticker={selected.ticker} logoUri={selected.icon} size={32} />
+                  <AssetIcon ticker={selected.ticker} logoUri={selected.icon} networkLogoSrc={selectedNetworkIcon} size={32} />
                   <span>
                     <span className="text-sm font-semibold text-white">
                       {selected.ticker}
@@ -706,7 +710,7 @@ export function AssetSelector({
               {networkFilterButton ||
                 (selected && (
                   <div className="flex items-center gap-2 rounded-full bg-white/5 px-2.5 py-1">
-                    <AssetIcon ticker={selected.ticker} logoUri={selected.icon} size={18} />
+                    <AssetIcon ticker={selected.ticker} logoUri={selected.icon} networkLogoSrc={selectedNetworkIcon} size={18} />
                     <span className="text-tiny font-semibold text-white">{selected.ticker}</span>
                   </div>
                 ))}

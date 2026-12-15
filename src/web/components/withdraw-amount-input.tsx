@@ -276,21 +276,23 @@ export function WithdrawAmountInput({
       )}
 
       {addressType === 'rgb' && (
-        <div className="flex items-center justify-between rounded-xl bg-card p-3">
-          <div>
-            <p className="text-sm font-medium text-white">Gift / Donation</p>
-            <p className="text-xs text-muted-foreground">Skip amount checks for this transfer</p>
+        <div className="flex items-center justify-between gap-3 rounded-xl bg-card p-3">
+          <div className="min-w-0 flex-1">
+            <p className="text-sm font-medium text-white">Send as a gift</p>
+            <p className="text-xs text-muted-foreground">Send without recipient confirmation. Cannot be cancelled.</p>
           </div>
           <button
             type="button"
-            className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-              donation ? 'bg-primary' : 'bg-secondary'
+            role="switch"
+            aria-checked={donation}
+            className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors ${
+              donation ? 'bg-primary' : 'bg-white/20'
             }`}
             onClick={() => setDonation(!donation)}
           >
             <span
-              className={`inline-block h-4 w-4 rounded-full transition-transform ${
-                donation ? 'translate-x-6 bg-black' : 'translate-x-1 bg-foreground/90'
+              className={`inline-block h-4 w-4 shrink-0 rounded-full transition-transform ${
+                donation ? 'translate-x-6 bg-black' : 'translate-x-1 bg-white/60'
               }`}
             />
           </button>
