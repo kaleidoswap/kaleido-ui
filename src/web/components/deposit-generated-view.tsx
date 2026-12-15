@@ -22,6 +22,8 @@ export interface DepositGeneratedAsset {
 }
 
 export interface DepositGeneratedViewProps {
+  /** Local network artwork for the QR centre mark. */
+  qrLogoSrc?: string
   network: DepositNetworkKey
   net: DepositNetworkConfigEntry
   isBtc: boolean
@@ -111,6 +113,7 @@ export function DepositGeneratedView({
   setRecipientId,
   setAmount,
   setInvoiceStatus,
+  qrLogoSrc,
   showQrNetworkBadge = true,
   showRegenerate = true,
   onRegenerate,
@@ -204,7 +207,7 @@ export function DepositGeneratedView({
               <span>{net.label}</span>
             </div>
           )}
-          <QrCode value={address} size={188} />
+          <QrCode value={address} size={188} logoSrc={qrLogoSrc} />
           {isInvoicePaid && <PaidOverlay />}
           {loading && !isInvoicePaid && (
             // Loading scrim — sits over the QR while a fresh address/invoice
