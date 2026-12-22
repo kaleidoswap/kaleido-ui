@@ -661,7 +661,8 @@ export function AssetSelector({
       disabled={disabled}
       className="space-y-1.5"
       panelClassName="bg-popover bg-gradient-card-hero p-0 shadow-popover"
-      optionClassName="mx-1.5 px-3 py-3"
+      scrollViewportClassName="px-1.5 py-1.5 overflow-x-hidden"
+      optionClassName="px-3 py-3"
       onOpenPanelHeightChange={onOpenPanelHeightChange}
       renderTrigger={({ open }) =>
         <span className="block">
@@ -701,7 +702,7 @@ export function AssetSelector({
             <div className="flex items-center justify-between gap-3">
               <div className="min-w-0">
                 <p className="text-mini font-medium uppercase tracking-eyebrow-wide text-muted-foreground">
-                  {label} Asset
+                  {/\basset\b/i.test(label) ? label : `${label} Asset`}
                 </p>
                 <p className="mt-1 text-body font-semibold text-foreground/90">
                   {filtered.length} option{filtered.length === 1 ? '' : 's'} available
