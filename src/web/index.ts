@@ -426,7 +426,7 @@ export {
 export { SectionLabel } from './components/section-label'
 export { SectionHeader, type SectionHeaderProps } from './components/section-header'
 export { AlertBanner } from './components/alert-banner'
-export { InfoPanel, type InfoPanelProps } from './components/info-panel'
+export { InfoPanel, type InfoPanelProps, type InfoPanelVariant } from './components/info-panel'
 export {
   InfoChip,
   StatusChip,
