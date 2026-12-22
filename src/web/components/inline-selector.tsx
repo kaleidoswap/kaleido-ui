@@ -137,8 +137,8 @@ export function InlineSelector<TOption extends InlineSelectorOption>({
           {renderPanelHeader?.(renderArgs)}
           {/* Long option lists scroll inside the panel with the shared thumb
               instead of overflowing or falling back to the native scrollbar. */}
-          <ScrollArea className={cn('max-h-72', scrollClassName)} viewportClassName={cn('max-h-72', scrollViewportClassName)}>
-          <div className="space-y-1">
+          <ScrollArea className={cn('max-h-72', scrollClassName)} viewportClassName={cn('max-h-72 overflow-x-hidden', scrollViewportClassName)}>
+          <div className="min-w-0 space-y-1">
             {options.length === 0 ? (
               <div className="flex flex-col items-center gap-2 px-4 py-8 text-center text-caption text-foreground/55">
                 <IconGlyph glyph={Search} size="md" className="opacity-40" />
