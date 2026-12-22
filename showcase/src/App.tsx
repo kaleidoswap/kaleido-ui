@@ -72,7 +72,7 @@ import {
   ToneBadge,
   AssetCard,
   SettingItem,
-  AlertBanner,
+  InfoPanel,
   ActionTile,
   AccountChoiceChip,
   AccountCapabilitiesCard,
@@ -362,7 +362,7 @@ const NAV_SECTIONS: { label: string; categories: NavCategory[] }[] = [
           { id: 'chips', label: 'Chips', icon: 'verified' },
           { id: 'network-badges', label: 'Network Badges', icon: 'hub' },
           { id: 'cards', label: 'Cards', icon: 'grid_view' },
-          { id: 'alert-banners', label: 'Alert Banners', icon: 'warning' },
+          { id: 'info-panel', label: 'Info Panel', icon: 'warning' },
           { id: 'avatar', label: 'Avatars', icon: 'person' },
           { id: 'collapsible', label: 'Disclosures', icon: 'expand_more' },
           { id: 'display-lists', label: 'Lists', icon: 'menu' },
@@ -1573,30 +1573,37 @@ export function App() {
             </div>
           </Section>
 
-          {/* ── Alert Banners ───────────────────────────────────────────── */}
-          <Section id="alert-banners" title="Alert Banners" description="Contextual feedback messages, one tone each.">
-            <Grid>
-              <Demo title="Info" use="Something in progress or worth knowing.">
-                <AlertBanner variant="info">
-                  Your transaction is being confirmed on the network. This may take a few minutes.
-                </AlertBanner>
-              </Demo>
-              <Demo title="Success" use="Something that finished as asked.">
-                <AlertBanner variant="success">
-                  Swap completed successfully! Funds have been credited to your wallet.
-                </AlertBanner>
-              </Demo>
-              <Demo title="Warning" use="Something to look at before going on.">
-                <AlertBanner variant="warning">
-                  High network fees detected. Consider waiting for lower fees.
-                </AlertBanner>
-              </Demo>
-              <Demo title="Error" use="Something that failed, and why.">
-                <AlertBanner variant="error">
-                  Transaction failed. Insufficient funds to cover network fees.
-                </AlertBanner>
-              </Demo>
-            </Grid>
+          {/* ── Info Panel ─────────────────────────────────────────────── */}
+          <Section id="info-panel" title="Info Panel" description="InfoPanel: contextual feedback, one block per tone. Each tone comes in four looks: variant flat or raised, with or without a title. Flat is a transparent tint; raised is a card with a drop shadow.">
+            <div className="space-y-16">
+              {(
+                [
+                  { tone: 'info', name: 'Info', use: 'Something in progress or worth knowing.', text: 'Your transaction is being confirmed on the network. This may take a few minutes.' },
+                  { tone: 'success', name: 'Success', use: 'Something that finished as asked.', text: 'Swap completed successfully! Funds have been credited to your wallet.' },
+                  { tone: 'warning', name: 'Warning', use: 'Something to look at before going on.', text: 'High network fees detected. Consider waiting for lower fees.' },
+                  { tone: 'danger', name: 'Danger', use: 'Something that failed, and why.', text: 'Transaction failed. Insufficient funds to cover network fees.' },
+                ] as const
+              ).map(({ tone, name, use, text }) => (
+                <Demo key={tone} title={name} use={use}>
+                  <div className="grid gap-x-6 gap-y-5 md:grid-cols-2 [&>*]:min-w-0">
+                    {(
+                      [
+                        ['flat', false],
+                        ['raised', false],
+                        ['flat', true],
+                        ['raised', true],
+                      ] as const
+                    )
+                      .map(([variant, titled]) => (
+                        <div key={`${variant}-${titled}`} className="space-y-2">
+                          <p className="m-0 text-caption text-muted-foreground">variant=&quot;{variant}&quot;{titled ? ' + title' : ''}</p>
+                          <InfoPanel tone={tone} variant={variant} title={titled ? `${name} title` : undefined}>{text}</InfoPanel>
+                        </div>
+                      ))}
+                  </div>
+                </Demo>
+              ))}
+            </div>
           </Section>
 
           {/* ── Setting Items ───────────────────────────────────────────── */}

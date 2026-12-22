@@ -267,6 +267,7 @@ type InfoChipProps
 type InfoChipStatus
 function InfoPanel
 interface InfoPanelProps
+type InfoPanelVariant
 function InfoTip
 interface InfoTipProps
 function InlineAction
