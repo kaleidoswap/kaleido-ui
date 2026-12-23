@@ -18,6 +18,13 @@ const delta = (value: string, period: string) => (
 export function MetricsGallery() {
   return (
     <div className="space-y-0">
+      <BlockTitle className="mb-3">MetricCard — extra small</BlockTitle>
+      <div className="grid grid-cols-2 gap-4 pb-12 xl:grid-cols-4">
+        <MetricCard size="xs" label="Orders" value="1,284" icon="swap_horiz" tone="purple" />
+        <MetricCard size="xs" label="Revenue" value="9.4 BTC" icon="bolt" tone="purple" />
+        <MetricCard size="xs" label="Conversion" value="96.4%" icon="check_circle" tone="purple" />
+        <MetricCard size="xs" label="Partners" value="38" icon="info" tone="purple" />
+      </div>
       {/* A single figure is a stat tile, not a chart. */}
       <BlockTitle className="mb-3">MetricCard — small</BlockTitle>
       <div className="grid gap-4 sm:grid-cols-3">

@@ -11,11 +11,11 @@ const TAILWIND_DEFAULT_SIZE = /(?<![\w-])text-(xs|sm|base|lg|[2-9]?xl)(?![\w-])/
 
 // ── MetricCard ──────────────────────────────────────────────────────────────
 
-test('a comfortable MetricCard is a p-4 tile: eyebrow label, headline value', () => {
+test('a comfortable MetricCard is a p-3 tile: eyebrow label, headline value', () => {
   const markup = renderToStaticMarkup(
     h(MetricCard, { size: 'comfortable', label: 'Swaps', value: '1,204', description: 'last 30 days', icon: 'swap_horiz' }),
   )
-  assert.match(markup, /data-size="comfortable"[^>]*class="[^"]*\bp-4\b/)
+  assert.match(markup, /data-size="comfortable"[^>]*class="[^"]*\bp-3\b/)
   assert.match(markup, /data-slot="metric-card-label" class="text-mini font-medium uppercase tracking-eyebrow text-muted-foreground"/)
   assert.match(markup, /data-slot="metric-card-value" class="[^"]*text-headline[^"]*tabular-nums|data-slot="metric-card-value" class="[^"]*tabular-nums[^"]*text-headline/)
   assert.match(markup, /last 30 days/)

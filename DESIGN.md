@@ -1,7 +1,7 @@
 ---
 name: KaleidoSwap
 description: KaleidoSwap shared design system — brand green first, violet as the supporting accent, Bitcoin-native wallet UI.
-version: 0.2.29    # must equal package.json's version; check-design-doc fails otherwise
+version: 0.2.30    # must equal package.json's version; check-design-doc fails otherwise
 # The values below are transcribed from src/tokens/. Those files are the source
 # of truth; if the two disagree, this file is the bug. See "Keeping this file
 # honest" at the end.
@@ -562,10 +562,12 @@ Inactive slots use `text.muted` for both icon and label, and have no background.
 
 ### MetricCard
 
-**Intended use.** One figure and its label: a balance, a count, a rate. Two sizes, one per surface:
+**Intended use.** One figure and its label: a balance, a count, a rate. Two sizes, one per surface, and a smallest one:
 
 - **`compact`** (default) — the phone tile in the wallet's dense metric rows: `p-2.5`, `rounded-xl`, eyebrow label, value in `body`, icon beside the label.
-- **`comfortable`** — the desk tile on panel dashboards: `p-4`, `rounded-2xl` `bg-card`, eyebrow label, value in `headline` (30 px) with `tabular-nums`, `description` in `caption` under it, and the icon at the end of the tile, right of the figure. The figure is the point of the tile, so it is the largest text on it. Do not build a second stat tile from `Card`.
+- **`comfortable`** — the desk tile on panel dashboards: `p-3`, `rounded-2xl` `bg-card`, eyebrow label (or, with `labelStyle="title"`, a `subhead` semibold title), value in `headline` (30 px) with `tabular-nums`, `description` in `caption` under it, and the icon at the end of the tile, right of the figure. The figure is the point of the tile, so it is the largest text on it. Do not build a second stat tile from `Card`.
+
+- **`xs`** — the smallest tile: only the title (`body`, 16/24), the value in `headline` and the icon in the top right corner; every other slot is ignored.
 
 The tile is a `role="group"` named by its label (or `aria-label`), so a failure that replaces the value is announced as belonging to that metric.
 
