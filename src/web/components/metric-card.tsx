@@ -4,7 +4,7 @@ import type { IconName } from '../primitives/icon'
 import { cn } from '../utils/cn'
 import { eyebrow } from '../utils/type-roles'
 
-export type MetricCardSize = 'compact' | 'comfortable'
+export type MetricCardSize = 'xs' | 'compact' | 'comfortable'
 
 export interface MetricCardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
   label: ReactNode
@@ -28,8 +28,10 @@ export interface MetricCardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'c
   /**
    * `compact` (default) is the phone tile: a 10 px padded chip with a small
    * value, for the wallet's dense metric rows. `comfortable` is the desk tile
-   * for panel dashboards: a `p-4` card with the value in `headline`, so the
-   * figure — the point of the tile — is the largest text on it.
+   * for panel dashboards: a `p-3` card with the value in `headline`, so the
+   * figure — the point of the tile — is the largest text on it. `xs` is the
+   * smallest tile: only the `label` (in the `title` style), a large `value` and
+   * the large tile's `icon` in the top right corner, with its edge; every other slot (description, change, trend…) is ignored.
    */
   size?: MetricCardSize
   /**
@@ -65,7 +67,8 @@ export interface MetricCardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'c
   /**
    * How the label is set: `eyebrow` (default) is the small spaced caps line;
    * `title` is a title-case, semibold line, for large tiles where the label
-   * names the card.
+   * names the card: `subhead` on a `comfortable` tile, `body` on an `xs` or
+   * `compact` one.
    */
   labelStyle?: 'eyebrow' | 'title'
 }
@@ -109,11 +112,13 @@ export function MetricCard({
   const valueRef = useRef<HTMLParagraphElement>(null)
   const comfortable = size === 'comfortable'
   const placement = iconPlacement ?? (comfortable ? 'end' : 'label')
-  const hasEnd = placement === 'end' || !!trend
+  const extraSmall = size === 'xs'
+  // `xs` has no end column, but its large figure still shrinks to fit.
+  const hasEnd = extraSmall || placement === 'end' || !!trend
   // Beside the label the icon is a glyph the label's height; at the end of the
   // tile it stands on its own, so it steps up a size.
-  const iconBox = comfortable ? 'size-9 rounded-xl shadow-raised' : placement === 'end' ? 'size-7 rounded-lg' : 'size-5 rounded-md'
-  const iconGlyph = comfortable ? 'text-icon-lg' : placement === 'end' ? 'text-icon-md' : 'text-icon-xs'
+  const iconBox = comfortable || extraSmall ? 'size-9 rounded-xl shadow-raised' : placement === 'end' ? 'size-7 rounded-lg' : 'size-5 rounded-md'
+  const iconGlyph = comfortable || extraSmall ? 'text-icon-lg' : placement === 'end' ? 'text-icon-md' : 'text-icon-xs'
 
   // The figure never runs into the trend: when it is wider than the column
   // beside the trend, its size steps down (to 60% at the least).
@@ -157,14 +162,18 @@ export function MetricCard({
     <span
       id={labelId}
       data-slot="metric-card-label"
-      className={labelStyle === 'title' ? 'text-body font-semibold text-foreground' : cn(eyebrow, 'text-muted-foreground')}
+      className={
+        labelStyle === 'title' || extraSmall
+          ? cn('font-semibold text-foreground', comfortable ? 'text-subhead' : 'text-body')
+          : cn(eyebrow, 'text-muted-foreground')
+      }
     >
       {label}
     </span>
   )
 
   const surface = comfortable
-    ? 'rounded-2xl bg-card/55 backdrop-blur-xl backdrop-saturate-150 bg-gradient-card-hero p-4 shadow-card'
+    ? 'rounded-2xl bg-card/55 backdrop-blur-xl backdrop-saturate-150 bg-gradient-card-hero p-3 shadow-card'
     : 'rounded-xl bg-card/55 backdrop-blur-xl backdrop-saturate-150 bg-gradient-card-hero p-2.5 shadow-raised'
 
   const descriptionNode = description ? (
@@ -208,6 +217,33 @@ export function MetricCard({
       {descriptionPlacement === 'below' && descriptionNode}
     </>
   )
+
+  if (extraSmall) {
+    return (
+      <div
+        role="group"
+        aria-labelledby={rest['aria-label'] ? undefined : labelId}
+        data-slot="metric-card"
+        data-size={size}
+        // The large tile's surface (and so its edge).
+        className={cn(surface, 'rounded-2xl p-3 shadow-card', 'space-y-1', className)}
+        {...rest}
+      >
+        <div className="flex items-start justify-between gap-2">
+          {/* A long title ends in an ellipsis rather than pushing the icon out. */}
+          <div className="min-w-0 truncate">{labelNode}</div>
+          {iconNode}
+        </div>
+        <p
+          ref={valueRef}
+          data-slot="metric-card-value"
+          className="m-0 whitespace-nowrap text-headline font-bold tabular-nums text-foreground"
+        >
+          {value}
+        </p>
+      </div>
+    )
+  }
 
   if (trend && trendPlacement === 'below-label') {
     // The label spans the tile; under it the figure and the trend share a
