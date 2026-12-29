@@ -1,7 +1,7 @@
 ---
 name: KaleidoSwap
 description: KaleidoSwap shared design system — brand green first, violet as the supporting accent, Bitcoin-native wallet UI.
-version: 0.2.32    # must equal package.json's version; check-design-doc fails otherwise
+version: 0.2.33    # must equal package.json's version; check-design-doc fails otherwise
 # The values below are transcribed from src/tokens/. Those files are the source
 # of truth; if the two disagree, this file is the bug. See "Keeping this file
 # honest" at the end.
@@ -416,6 +416,10 @@ Leading icon sits left of the label with spacing `2` (9 px); trailing icon, when
 | `lg` | 50 px (`size-11`), `rounded-xl` | 20 px | a screen's back, a row of icon actions under a QR, a toolbar beside a field |
 
 Six looks, each a Button variant under the same name, lightest first. **`quiet`** (default) — muted glyph that turns violet on the violet hover: close, back, clear, copy, open. **`surface`** — the violet tint: an action the screen offers (paste, refresh, edit). **`secondary`** — solid violet, the one strong action (new address). **`danger-quiet`** — the danger glyph, tinted on hover only, where a filled square would be too loud (a row's delete). **`danger-subtle`** — the danger tint: an action that deletes or removes, and the controls of an error surface (a destructive toast's copy and close). **`destructive`** — solid red, the danger counterpart of `secondary`. Every look also comes round: `shape="circle"` for a button that sits on a line or over content, like the swap card's flip; the rounded square stays the default. Focus is `ring-focus-ring` alone, no glow, as on every focusable control. The same steps are `Button size="icon-sm" | "icon" | "icon-lg"` for a trigger that must be a `Button` (`asChild`); `icon-xl` is a deprecated alias of `icon-lg`. Composite controls keep their own parts: a stepper's −/+, the swap card's flip.
+
+### AssetIdentity
+
+An asset on its network, or the two sides of a pair, beside two lines: the pair or an amount in `body`, the networks, the kind of swap or a USD value in `caption` muted. For a swap's pair and its amounts in a table cell or a row. Everything follows the logo's `size` (28 px): the network badge is 60% of it and hangs over the bottom-right corner, two logos stand 18% apart, the text 54% away. The logos are decorative, so the text names the assets. `AssetIcon network` is the logo and badge alone; its older `networkLogoSrc` keeps the smaller, ringed badge.
 
 ### Card (asset)
 

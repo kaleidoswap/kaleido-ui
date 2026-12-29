@@ -5,6 +5,7 @@ import { ChartsGallery } from './pages/ChartsGallery'
 import { MetricsGallery } from './pages/MetricsGallery'
 import { PanelsGallery } from './pages/PanelsGallery'
 import { TypeScaleGallery } from './pages/TypeScaleGallery'
+import { AssetsGallery } from './pages/AssetsGallery'
 import {
   AvatarGallery,
   CollapsibleGallery,
@@ -287,6 +288,10 @@ const ASSET_LOGOS: { name: string; variants: LogoVariant[] }[] = [
       { label: 'With background', src: '/logos/assets/xaut-background.svg', round: true },
     ],
   },
+  {
+    name: 'USDB',
+    variants: [{ label: 'With background', src: '/logos/assets/usdb.svg', round: true }],
+  },
 ]
 
 const LOGO_SWATCH = {
@@ -363,6 +368,7 @@ const NAV_SECTIONS: { label: string; categories: NavCategory[] }[] = [
         pages: [
           { id: 'chips', label: 'Chips', icon: 'verified' },
           { id: 'network-badges', label: 'Network Badges', icon: 'hub' },
+          { id: 'asset', label: 'Asset', icon: 'token' },
           { id: 'cards', label: 'Cards', icon: 'grid_view' },
           { id: 'info-panel', label: 'Info Panel', icon: 'warning' },
           { id: 'avatar', label: 'Avatars', icon: 'person' },
@@ -1972,6 +1978,9 @@ export function App() {
           </Section>
           <Section id="scrollbars" title="Scrollbars" description="ScrollArea and HorizontalScrollArea: the one overlay thumb every scroller in the library uses.">
             <ScrollbarsGallery />
+          </Section>
+          <Section id="asset" title="Asset" description="Every asset on its network, and every pair, with the logos from External logos.">
+            <AssetsGallery />
           </Section>
           <Section id="avatar" title="Avatar" description="The person, as initials or an image.">
             <AvatarGallery />
