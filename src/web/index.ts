@@ -174,6 +174,7 @@ export { NetworkBadge, networkChipStyle, type NetworkBadgeProps, type NetworkTyp
 export { SwapBadge, type SwapBadgeProps } from './components/swap-badge'
 export { AssetIcon } from './components/asset-icon'
 export { AssetLabel, type AssetLabelProps } from './components/asset-label'
+export { AssetIdentity, type AssetIdentityProps, type AssetOnNetwork } from './components/asset-identity'
 export { AssetCard, type AssetCardProps } from './components/asset-card'
 export { TransactionCard, type TransactionCardProps } from './components/transaction-card'
 export { AppIcon, type AppIconProps, type AppIconName } from './components/app-icon'

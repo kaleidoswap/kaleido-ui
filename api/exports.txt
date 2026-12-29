@@ -56,10 +56,13 @@ function ArkadeNetworkIcon
 function AssetCard
 interface AssetCardProps
 function AssetIcon
+function AssetIdentity
+interface AssetIdentityProps
 function AssetInfoChip
 type AssetInfoChipProps
 function AssetLabel
 interface AssetLabelProps
+interface AssetOnNetwork
 function AssetSelector
 interface AssetSelectorCategory
 interface AssetSelectorNetworkOption

@@ -2,10 +2,18 @@ import { useEffect, useState } from 'react'
 import { getFallbackAssetIconUrl, useAssetIcon } from '../hooks/use-asset-icon'
 import { protocolIcons } from '../assets/protocol-icons'
 import { cn } from '../utils/cn'
+import type { NetworkType } from './network-badge'
+import { OnchainNetworkIcon } from './network-icon'
 
 interface AssetIconProps {
   /** Small network glyph pinned to the icon's bottom-right corner. */
   networkLogoSrc?: string
+  /**
+   * The network the asset is on, as a larger badge with the library's own mark:
+   * 60% of the logo, over its bottom-right corner. Takes the place of
+   * `networkLogoSrc`.
+   */
+  network?: NetworkType
   ticker: string
   logoUri?: string
   /** CDN base URL for icon resolution (defaults to KaleidoSwap CDN) */
@@ -38,7 +46,23 @@ const LOCAL_ICONS: Record<string, string> = {
  * Renders a circular asset icon.
  * First checks local SVG map, then tries CDN, then placeholder.
  */
-export function AssetIcon({ networkLogoSrc, ...props }: AssetIconProps) {
+export function AssetIcon({ networkLogoSrc, network, ...props }: AssetIconProps) {
+  if (network) {
+    const size = props.size ?? 40
+    const box = Math.round(size * 0.6)
+    return (
+      <span className="relative inline-flex shrink-0">
+        <BaseAssetIcon {...props} />
+        <span
+          data-asset-network-badge=""
+          className="absolute flex items-center justify-center overflow-hidden rounded-full bg-background"
+          style={{ width: box, height: box, right: -Math.round(size * 0.25), bottom: -Math.round(size * 0.2) }}
+        >
+          <NetworkMark network={network} />
+        </span>
+      </span>
+    )
+  }
   if (!networkLogoSrc) return <BaseAssetIcon {...props} />
   const badge = Math.max(12, Math.round((props.size ?? 40) * 0.4))
   return (
@@ -55,7 +79,25 @@ export function AssetIcon({ networkLogoSrc, ...props }: AssetIconProps) {
   )
 }
 
-function BaseAssetIcon({ ticker, logoUri, cdnBaseUrl, size = 40, className }: Omit<AssetIconProps, 'networkLogoSrc'>) {
+/** Marks drawn as a disc fill the badge; the others sit inside it. */
+const INSET_MARKS: readonly NetworkType[] = ['Spark', 'RGB20', 'RGB21', 'RGB-L1', 'RGB-LN']
+
+function NetworkMark({ network }: { network: NetworkType }) {
+  if (network === 'L1') return <OnchainNetworkIcon className="size-[64%]" />
+  return (
+    <img
+      src={protocolIcons[network]}
+      alt=""
+      className={cn(
+        'object-contain',
+        INSET_MARKS.includes(network) ? 'size-[68%]' : 'size-full',
+        network === 'Spark' && 'kui-mono-icon',
+      )}
+    />
+  )
+}
+
+function BaseAssetIcon({ ticker, logoUri, cdnBaseUrl, size = 40, className }: Omit<AssetIconProps, 'networkLogoSrc' | 'network'>) {
   const normTicker = ticker.toUpperCase()
   const localIcon = LOCAL_ICONS[normTicker]
   const cdnUrl = useAssetIcon(ticker, cdnBaseUrl)
