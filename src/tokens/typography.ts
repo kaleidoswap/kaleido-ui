@@ -22,6 +22,21 @@ export const typeScale = {
   'main-title': ['38px', '44px'],
 } as const
 
+/**
+ * The same steps for dense web apps on a phone (below `breakpoint.sm`): the
+ * small ones grow to stay readable, the large ones shrink to give room back.
+ * Opt-in through `kaleido-ui/css/mobile-type`; React Native does not use it.
+ */
+export const typeScaleMobile = {
+  ...typeScale,
+  mini: ['11px', '15px'],
+  xxs: ['12px', '16px'],
+  tiny: ['13px', '18px'],
+  title: ['20px', '28px'],
+  headline: ['26px', '32px'],
+  'main-title': ['32px', '38px'],
+} as const satisfies Record<keyof typeof typeScale, readonly [string, string]>
+
 export const fontWeight = {
   normal: '400',
   medium: '500',

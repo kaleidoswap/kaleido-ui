@@ -1,6 +1,6 @@
 {
   "name": "kaleido-ui",
-  "version": "0.2.31",
+  "version": "0.2.32",
   "description": "KaleidoSwap shared UI library — design tokens, web components (Tailwind + Radix), and React Native components extending WDK UI Kit",
   "license": "MIT",
   "type": "module",
@@ -43,6 +43,7 @@
     },
     "./css": "./dist/css/kaleido-ui.css",
     "./css/brand": "./dist/css/brand.css",
+    "./css/mobile-type": "./dist/css/mobile-type.css",
     "./brand/*": "./brand/*"
   },
   "files": [

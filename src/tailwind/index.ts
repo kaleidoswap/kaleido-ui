@@ -94,9 +94,18 @@ const brightness = Object.fromEntries(
   [90, 95, 100, 105, 110, 115, 120, 125, 150].map((step) => [String(step), String(step / 100)]),
 )
 
+/**
+ * v4's `text-*` utilities read a variable; v3's would hold the px. Each step
+ * reads `--kui-v3-text-*`, which only `kaleido-ui/css/mobile-type` defines:
+ * without that import the fallback, today's value, always applies. It is not
+ * `--text-*` because a v3 app may already use such a name for its own ends.
+ */
 const fontSize = {
   ...Object.fromEntries(
-    Object.entries(typeScale).map(([key, [size, lineHeight]]) => [key, [size, { lineHeight }]]),
+    Object.entries(typeScale).map(([key, [size, lineHeight]]) => [
+      key,
+      [`var(--kui-v3-text-${key}, ${size})`, { lineHeight: `var(--kui-v3-text-${key}--line-height, ${lineHeight})` }],
+    ]),
   ),
   ...Object.fromEntries(Object.entries(iconSize).map(([key, size]) => [`icon-${key}`, [size, { lineHeight: '1' }]])),
 }
