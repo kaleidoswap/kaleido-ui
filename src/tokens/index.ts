@@ -14,7 +14,7 @@ export {
   focusRing,
   type AppSemanticToken,
 } from './app-semantic'
-export { fontFamily, typeScale, fontWeight, letterSpacing, iconSize, iconBoxSize } from './typography'
+export { fontFamily, typeScale, typeScaleMobile, fontWeight, letterSpacing, iconSize, iconBoxSize } from './typography'
 export { radius } from './radius'
 export { sizing, spacingUnit } from './sizing'
 export { layer } from './layers'

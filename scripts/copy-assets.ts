@@ -17,10 +17,11 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 mkdirSync(join(ROOT, 'dist/css'), { recursive: true })
 copyFileSync(join(ROOT, 'src/css/kaleido-ui.css'), join(ROOT, 'dist/css/kaleido-ui.css'))
 copyFileSync(join(ROOT, 'src/css/brand.css'), join(ROOT, 'dist/css/brand.css'))
+copyFileSync(join(ROOT, 'src/css/mobile-type.css'), join(ROOT, 'dist/css/mobile-type.css'))
 
 const fonts = join(ROOT, 'src/native/fonts')
 mkdirSync(join(ROOT, 'dist/native/fonts'), { recursive: true })
 const ttf = readdirSync(fonts).filter((name) => name.endsWith('.ttf'))
 for (const name of ttf) copyFileSync(join(fonts, name), join(ROOT, 'dist/native/fonts', name))
 
-console.log(`✓ copy-assets: kaleido-ui.css, brand.css and ${ttf.length} font file(s) copied to dist.`)
+console.log(`✓ copy-assets: kaleido-ui.css, brand.css, mobile-type.css and ${ttf.length} font file(s) copied to dist.`)

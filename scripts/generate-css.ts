@@ -33,7 +33,8 @@ import {
   themedForegroundOrder,
 } from '../src/tokens/brand.ts'
 import { transition } from '../src/tokens/transitions.ts'
-import { fontFamily, typeScale, letterSpacing, iconSize, iconBoxSize } from '../src/tokens/typography.ts'
+import { breakpoint } from '../src/tokens/breakpoints.ts'
+import { fontFamily, typeScale, typeScaleMobile, letterSpacing, iconSize, iconBoxSize } from '../src/tokens/typography.ts'
 import { keyframes, animation } from '../src/tokens/animations.ts'
 import { chartSeries } from '../src/tokens/chart.ts'
 
@@ -44,6 +45,7 @@ const seriesVars = (steps: readonly string[]) =>
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const OUTPUT = join(__dirname, '../src/css/kaleido-ui.css')
 const BRAND_OUTPUT = join(__dirname, '../src/css/brand.css')
+const MOBILE_TYPE_OUTPUT = join(__dirname, '../src/css/mobile-type.css')
 
 function camelToKebab(str: string): string {
   return str.replace(/([A-Z])/g, (m) => `-${m.toLowerCase()}`)
@@ -789,3 +791,54 @@ const brandCss = `/* AUTO-GENERATED — do not edit by hand.
 
 writeFileSync(BRAND_OUTPUT, brandCss)
 console.log(`✓ Generated ${BRAND_OUTPUT}`)
+
+// ── Opt-in mobile type scale — kaleido-ui/css/mobile-type ─────────────────
+type Scale = Record<string, readonly [string, string]>
+const kuiText = (scale: Scale, indent: string) =>
+  Object.entries(scale)
+    .map(([key, [size, lh]]) => `${indent}--kui-text-${key}: ${size};\n${indent}--kui-text-${key}--line-height: ${lh};`)
+    .join('\n')
+const mobileChanges = Object.fromEntries(
+  Object.entries(typeScaleMobile as Scale).filter(([key, step]) => step.join() !== (typeScale as Scale)[key].join()),
+)
+const typeNames = Object.keys(typeScale).flatMap((key) => [key, `${key}--line-height`])
+
+const mobileTypeCss = `/* AUTO-GENERATED — do not edit by hand.
+ * Source: scripts/generate-css.ts  ←  src/tokens/typography.ts
+ * Regenerate: npm run generate:css
+ *
+ * kaleido-ui mobile type scale (opt-in). Import after kaleido-ui/css:
+ *   @import "kaleido-ui/css";
+ *   @import "kaleido-ui/css/mobile-type";
+ *
+ * Below the sm breakpoint the text-* utilities take typeScaleMobile.
+ *
+ * Precedence, weakest first: the default scale, this file (in @layer theme),
+ * the app's own CSS outside any layer, an inline style on the root. An app
+ * that sets --text-* itself builds on the active step, --kui-text-*:
+ *   :root { --text-tiny: calc(var(--kui-text-tiny) * var(--density)); }
+ */
+
+/* The active scale. Read these; override --text-* instead. */
+:root, :host {
+${kuiText(typeScale, '  ')}
+}
+
+@media not all and (min-width: ${breakpoint.sm}) {
+  :root, :host {
+${kuiText(mobileChanges, '    ')}
+  }
+}
+
+@layer theme {
+  :root, :host {
+${typeNames.map((name) => `    --text-${name}: var(--kui-text-${name});`).join('\n')}
+
+    /* What the Tailwind v3 preset's text-* utilities read. */
+${typeNames.map((name) => `    --kui-v3-text-${name}: var(--text-${name});`).join('\n')}
+  }
+}
+`
+
+writeFileSync(MOBILE_TYPE_OUTPUT, mobileTypeCss)
+console.log(`✓ Generated ${MOBILE_TYPE_OUTPUT}`)

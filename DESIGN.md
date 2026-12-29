@@ -1,7 +1,7 @@
 ---
 name: KaleidoSwap
 description: KaleidoSwap shared design system — brand green first, violet as the supporting accent, Bitcoin-native wallet UI.
-version: 0.2.31    # must equal package.json's version; check-design-doc fails otherwise
+version: 0.2.32    # must equal package.json's version; check-design-doc fails otherwise
 # The values below are transcribed from src/tokens/. Those files are the source
 # of truth; if the two disagree, this file is the bug. See "Keeping this file
 # honest" at the end.
@@ -290,6 +290,10 @@ emit — `text-main-title`, `text-body`, `text-mini` and so on:
 - **`mono` — Geist Mono 500 / 14** — addresses, tx hashes, raw amounts where digit alignment matters.
 
 Numeric amounts (balances, prices) render in `main-title` or `body` weight 700, not `mono` — mono is reserved for identifiers that the user copy-pastes.
+
+### Mobile type scale (opt-in)
+
+`@import "kaleido-ui/css/mobile-type";` after `kaleido-ui/css` changes six steps below `sm` (640 px), for dense web apps on a phone: `mini` 11 / 15, `xxs` 12 / 16, `tiny` 13 / 18, `title` 20 / 28, `headline` 26 / 32, `main-title` 32 / 38. `caption`, `body` and `subhead` keep their size. Roles and classes do not change, and without the import neither does anything else. The values are `typeScaleMobile` in `src/tokens/typography.ts`. An app that sets `--text-*` itself builds on `--kui-text-*`, the active step; the precedence is in README. Chart axis labels and the donut's centre are fixed SVG sizes and do not follow the scale; React Native keeps `nativeType`.
 
 ### Which step carries which role
 

@@ -18,6 +18,7 @@ npm install kaleido-ui
 | `kaleido-ui/native` | React Native components (WDK + custom) |
 | `kaleido-ui/css` | CSS variables (light + dark), keyframes, utilities, and the Tailwind v4 `@theme` tokens |
 | `kaleido-ui/css/brand` | Opt-in brand theme: AA-safe light primary, lifted dark danger/info, coloured page wash (import after `kaleido-ui/css`) |
+| `kaleido-ui/css/mobile-type` | Opt-in type scale for dense web apps on a phone, below 640 px (import after `kaleido-ui/css`; see [Mobile type scale](#mobile-type-scale-opt-in)) |
 | `kaleido-ui/tailwind` | Tailwind **v3** preset built from the tokens |
 | `kaleido-ui/brand/*.svg` | Logo files: `kaleidoswap-pictogram.svg`, `kaleidoswap-fullogo-{horizontal,vertical}.svg` (white wordmark) and `-on-light.svg` variants |
 
@@ -71,6 +72,58 @@ through `color-mix`), so light and dark switch at runtime exactly as on v4.
 // main.tsx
 import './styles.css'
 ```
+
+### Mobile type scale (opt-in)
+
+For dense web apps (dashboards, tables, filters) read on a phone. Below the
+`sm` breakpoint (40rem, 640 px) the small steps grow and the large ones shrink;
+the classes stay the same. Import it after `kaleido-ui/css`, on Tailwind v4 or
+v3 (on v3 with the `kaleido-ui/tailwind` preset):
+
+```css
+@import "kaleido-ui/css";
+@import "kaleido-ui/css/mobile-type";
+```
+
+| Step | Default | Below 640 px |
+|------|---------|--------------|
+| `mini` | 10 / 13 | 11 / 15 |
+| `xxs` | 11 / 15 | 12 / 16 |
+| `tiny` | 12 / 17 | 13 / 18 |
+| `caption`, `body`, `subhead` | 14 / 20, 16 / 24, 18 / 26 | unchanged |
+| `title` | 22 / 30 | 20 / 28 |
+| `headline` | 30 / 36 | 26 / 32 |
+| `main-title` | 38 / 44 | 32 / 38 |
+
+Without the import nothing changes. In JS the values are `typeScaleMobile` from
+`kaleido-ui/tokens`. React Native does not use it.
+
+**Overriding the steps at runtime.** Precedence, weakest first:
+
+1. the default scale (`kaleido-ui/css`, or the v3 preset's fallback values);
+2. `kaleido-ui/css/mobile-type`, which sets `--text-*` in `@layer theme`;
+3. your own CSS on `:root`, outside any layer;
+4. an inline style on the root element.
+
+A fixed `--text-tiny: 13px` of yours therefore wins at every width. To keep the
+mobile scale and adjust it, build on `--kui-text-*`, the step active at the
+current width, which this stylesheet defines:
+
+```css
+:root {
+  --density: 1.1;
+  --text-tiny: calc(var(--kui-text-tiny) * var(--density));
+  --text-tiny--line-height: calc(var(--kui-text-tiny--line-height) * var(--density));
+}
+```
+
+Set `--text-*` on the root, not on an inner element, and never assign
+`--kui-text-*` yourself.
+
+**What does not follow it:** chart axis labels (11 px) and the donut's centre
+(20 and 11 px) are fixed sizes in the SVG, because the plot's margins are
+computed from them; icon sizes (`text-icon-*`) are their own scale. The
+showcase's *Type scale* page shows a dense page before and after at 375 px.
 
 ### 2. Use Components
 
@@ -285,7 +338,8 @@ StatusBadge, NetworkBadge, AlertBanner, SectionLabel
 | Token | Values |
 |-------|--------|
 | `colors` | primary (#15E99A, dark theme; `lightSemanticColors` for light), surfaces, text, semantic, network, transaction |
-| `typeScale` | mini (10px) through display (38px) |
+| `typeScale` | mini (10px) through main-title (38px) |
+| `typeScaleMobile` | The same steps for dense web apps below 640 px, mini (11px) through main-title (32px) |
 | `fontFamily` | Satoshi (display), Geist Mono (mono) |
 | `fontWeight` | normal (400) through bold (700) |
 | `radius` | xs (2px) through full (9999px), plus card, panel, nav, pill |

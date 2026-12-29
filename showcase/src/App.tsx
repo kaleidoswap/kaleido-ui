@@ -4,6 +4,7 @@ import { version } from '../../package.json'
 import { ChartsGallery } from './pages/ChartsGallery'
 import { MetricsGallery } from './pages/MetricsGallery'
 import { PanelsGallery } from './pages/PanelsGallery'
+import { TypeScaleGallery } from './pages/TypeScaleGallery'
 import {
   AvatarGallery,
   CollapsibleGallery,
@@ -346,6 +347,7 @@ const NAV_SECTIONS: { label: string; categories: NavCategory[] }[] = [
         icon: 'layers',
         pages: [
           { id: 'brand', label: 'Brand', icon: 'rocket_launch' },
+          { id: 'type-scale', label: 'Type scale', icon: 'description' },
           { id: 'icons', label: 'Icons', icon: 'palette' },
           { id: 'external-logos', label: 'External logos', icon: 'hub' },
           { id: 'buttons', label: 'Buttons', icon: 'touch_app' },
@@ -750,6 +752,11 @@ export function App() {
                 <HaloBackdrop />
               </div>
             </Row>
+          </Section>
+
+          {/* ── Type scale ──────────────────────────────────────────────── */}
+          <Section id="type-scale" title="Type scale" description="The text steps, and the opt-in mobile scale for dense web apps (kaleido-ui/css/mobile-type).">
+            <TypeScaleGallery />
           </Section>
 
           {/* ── Buttons ─────────────────────────────────────────────────── */}
