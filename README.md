@@ -18,7 +18,7 @@ npm install kaleido-ui
 | `kaleido-ui/native` | React Native components (WDK + custom) |
 | `kaleido-ui/css` | CSS variables (light + dark), keyframes, utilities, and the Tailwind v4 `@theme` tokens |
 | `kaleido-ui/css/brand` | Opt-in brand theme: AA-safe light primary, lifted dark danger/info, coloured page wash (import after `kaleido-ui/css`) |
-| `kaleido-ui/css/mobile-type` | Opt-in type scale for dense web apps on a phone, below 640 px (import after `kaleido-ui/css`; see [Mobile type scale](#mobile-type-scale-opt-in)) |
+| `kaleido-ui/css/mobile-type` | Deprecated: `kaleido-ui/css` includes the [mobile type scale](#mobile-type-scale) |
 | `kaleido-ui/tailwind` | Tailwind **v3** preset built from the tokens |
 | `kaleido-ui/brand/*.svg` | Logo files: `kaleidoswap-pictogram.svg`, `kaleidoswap-fullogo-{horizontal,vertical}.svg` (white wordmark) and `-on-light.svg` variants |
 
@@ -73,17 +73,13 @@ through `color-mix`), so light and dark switch at runtime exactly as on v4.
 import './styles.css'
 ```
 
-### Mobile type scale (opt-in)
+### Mobile type scale
 
-For dense web apps (dashboards, tables, filters) read on a phone. Below the
-`sm` breakpoint (40rem, 640 px) the small steps grow and the large ones shrink;
-the classes stay the same. Import it after `kaleido-ui/css`, on Tailwind v4 or
-v3 (on v3 with the `kaleido-ui/tailwind` preset):
-
-```css
-@import "kaleido-ui/css";
-@import "kaleido-ui/css/mobile-type";
-```
+Below the `sm` breakpoint (40rem, 640 px) the small type steps grow and the
+large ones shrink, so dense pages stay readable on a phone. `kaleido-ui/css`
+does this by itself, on Tailwind v4 and v3 (on v3 with the `kaleido-ui/tailwind`
+preset); the classes stay the same. The width is the viewport's, so a browser
+extension's popup or side panel gets it too.
 
 | Step | Default | Below 640 px |
 |------|---------|--------------|
@@ -95,35 +91,34 @@ v3 (on v3 with the `kaleido-ui/tailwind` preset):
 | `headline` | 30 / 36 | 26 / 32 |
 | `main-title` | 38 / 44 | 32 / 38 |
 
-Without the import nothing changes. In JS the values are `typeScaleMobile` from
-`kaleido-ui/tokens`. React Native does not use it.
+In JS the values are `typeScaleMobile` from `kaleido-ui/tokens`. React Native
+does not use it.
 
-**Overriding the steps at runtime.** Precedence, weakest first:
-
-1. the default scale (`kaleido-ui/css`, or the v3 preset's fallback values);
-2. `kaleido-ui/css/mobile-type`, which sets `--text-*` in `@layer theme`;
-3. your own CSS on `:root`, outside any layer;
-4. an inline style on the root element.
-
-A fixed `--text-tiny: 13px` of yours therefore wins at every width. To keep the
-mobile scale and adjust it, build on `--kui-text-*`, the step active at the
-current width, which this stylesheet defines:
+**Changing a step.** Set `--text-*` on `:root` (Tailwind v4, in `@theme` or in
+your own CSS) or `--kui-v3-text-*` (the v3 preset). A fixed `--text-tiny: 13px`
+then applies at every width. To keep the mobile scale and adjust it, build on
+`--kui-text-*`, the step active at the current width:
 
 ```css
 :root {
   --density: 1.1;
+  /* On Tailwind v3: --kui-v3-text-tiny and --kui-v3-text-tiny--line-height */
   --text-tiny: calc(var(--kui-text-tiny) * var(--density));
   --text-tiny--line-height: calc(var(--kui-text-tiny--line-height) * var(--density));
 }
 ```
 
-Set `--text-*` on the root, not on an inner element, and never assign
-`--kui-text-*` yourself.
+Set them on the root, not on an inner element, and never assign `--kui-text-*`
+yourself.
+
+**From 0.2.32 or 0.2.33:** the `kaleido-ui/css/mobile-type` import is no longer
+needed. It still works, and is deprecated. On Tailwind v3, rename your `--text-*`
+overrides to `--kui-v3-text-*` before you remove it.
 
 **What does not follow it:** chart axis labels (11 px) and the donut's centre
 (20 and 11 px) are fixed sizes in the SVG, because the plot's margins are
 computed from them; icon sizes (`text-icon-*`) are their own scale. The
-showcase's *Type scale* page shows a dense page before and after at 375 px.
+showcase's *Type scale* page shows a dense page on both sides of 640 px.
 
 ### 2. Use Components
 
@@ -340,7 +335,7 @@ StatusBadge, NetworkBadge, AlertBanner, SectionLabel
 |-------|--------|
 | `colors` | primary (#15E99A, dark theme; `lightSemanticColors` for light), surfaces, text, semantic, network, transaction |
 | `typeScale` | mini (10px) through main-title (38px) |
-| `typeScaleMobile` | The same steps for dense web apps below 640 px, mini (11px) through main-title (32px) |
+| `typeScaleMobile` | The same steps on the web below 640 px, mini (11px) through main-title (32px) |
 | `fontFamily` | Satoshi (display), Geist Mono (mono) |
 | `fontWeight` | normal (400) through bold (700) |
 | `radius` | xs (2px) through full (9999px), plus card, panel, nav, pill |

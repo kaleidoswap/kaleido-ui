@@ -1,57 +1,11 @@
 /* AUTO-GENERATED — do not edit by hand.
- * Source: scripts/generate-css.ts  ←  src/tokens/typography.ts
+ * Source: scripts/generate-css.ts
  * Regenerate: npm run generate:css
  *
- * kaleido-ui mobile type scale (opt-in). Import after kaleido-ui/css:
- *   @import "kaleido-ui/css";
- *   @import "kaleido-ui/css/mobile-type";
- *
- * Below the sm breakpoint the text-* utilities take typeScaleMobile.
- *
- * Precedence, weakest first: the default scale, this file (in @layer theme),
- * the app's own CSS outside any layer, an inline style on the root. An app
- * that sets --text-* itself builds on the active step, --kui-text-*:
- *   :root { --text-tiny: calc(var(--kui-text-tiny) * var(--density)); }
+ * Deprecated: kaleido-ui/css has the mobile type scale by default, so this
+ * import can go. It stays so that an app which added it for 0.2.32 still
+ * builds and renders the same, its --text-* overrides on Tailwind v3 included.
  */
-
-/* The active scale. Read these; override --text-* instead. */
-:root, :host {
-  --kui-text-mini: 10px;
-  --kui-text-mini--line-height: 13px;
-  --kui-text-xxs: 11px;
-  --kui-text-xxs--line-height: 15px;
-  --kui-text-tiny: 12px;
-  --kui-text-tiny--line-height: 17px;
-  --kui-text-caption: 14px;
-  --kui-text-caption--line-height: 20px;
-  --kui-text-body: 16px;
-  --kui-text-body--line-height: 24px;
-  --kui-text-subhead: 18px;
-  --kui-text-subhead--line-height: 26px;
-  --kui-text-title: 22px;
-  --kui-text-title--line-height: 30px;
-  --kui-text-headline: 30px;
-  --kui-text-headline--line-height: 36px;
-  --kui-text-main-title: 38px;
-  --kui-text-main-title--line-height: 44px;
-}
-
-@media not all and (min-width: 40rem) {
-  :root, :host {
-    --kui-text-mini: 11px;
-    --kui-text-mini--line-height: 15px;
-    --kui-text-xxs: 12px;
-    --kui-text-xxs--line-height: 16px;
-    --kui-text-tiny: 13px;
-    --kui-text-tiny--line-height: 18px;
-    --kui-text-title: 20px;
-    --kui-text-title--line-height: 28px;
-    --kui-text-headline: 26px;
-    --kui-text-headline--line-height: 32px;
-    --kui-text-main-title: 32px;
-    --kui-text-main-title--line-height: 38px;
-  }
-}
 
 @layer theme {
   :root, :host {
@@ -74,7 +28,7 @@
     --text-main-title: var(--kui-text-main-title);
     --text-main-title--line-height: var(--kui-text-main-title--line-height);
 
-    /* What the Tailwind v3 preset's text-* utilities read. */
+    /* What the Tailwind v3 preset's text-* utilities read first. */
     --kui-v3-text-mini: var(--text-mini);
     --kui-v3-text-mini--line-height: var(--text-mini--line-height);
     --kui-v3-text-xxs: var(--text-xxs);

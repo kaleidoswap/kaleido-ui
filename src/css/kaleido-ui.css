@@ -462,6 +462,48 @@
   --shadow-toast: var(--kui-shadow-toast);
 }
 
+/* ── Type scale: the step active at the current width ─────────────────────
+   Below the sm breakpoint the steps are typeScaleMobile. The text-* utilities
+   read these. Read them in your own CSS; do not assign them: to change a step
+   set --text-* (Tailwind v4) or --kui-v3-text-* (the v3 preset). */
+:root, :host {
+  --kui-text-mini: 10px;
+  --kui-text-mini--line-height: 13px;
+  --kui-text-xxs: 11px;
+  --kui-text-xxs--line-height: 15px;
+  --kui-text-tiny: 12px;
+  --kui-text-tiny--line-height: 17px;
+  --kui-text-caption: 14px;
+  --kui-text-caption--line-height: 20px;
+  --kui-text-body: 16px;
+  --kui-text-body--line-height: 24px;
+  --kui-text-subhead: 18px;
+  --kui-text-subhead--line-height: 26px;
+  --kui-text-title: 22px;
+  --kui-text-title--line-height: 30px;
+  --kui-text-headline: 30px;
+  --kui-text-headline--line-height: 36px;
+  --kui-text-main-title: 38px;
+  --kui-text-main-title--line-height: 44px;
+}
+
+@media not all and (min-width: 40rem) {
+  :root, :host {
+    --kui-text-mini: 11px;
+    --kui-text-mini--line-height: 15px;
+    --kui-text-xxs: 12px;
+    --kui-text-xxs--line-height: 16px;
+    --kui-text-tiny: 13px;
+    --kui-text-tiny--line-height: 18px;
+    --kui-text-title: 20px;
+    --kui-text-title--line-height: 28px;
+    --kui-text-headline: 26px;
+    --kui-text-headline--line-height: 32px;
+    --kui-text-main-title: 32px;
+    --kui-text-main-title--line-height: 38px;
+  }
+}
+
 @theme {
   /* Network colors */
   --color-network-bitcoin:   #F7931A;
@@ -528,24 +570,24 @@
   --font-sans:    'Satoshi', system-ui, -apple-system, sans-serif;
   --font-display: 'Satoshi', system-ui, -apple-system, sans-serif;
   --font-mono:    'Geist Mono', monospace;
-  --text-mini: 10px;
-  --text-mini--line-height: 13px;
-  --text-xxs: 11px;
-  --text-xxs--line-height: 15px;
-  --text-tiny: 12px;
-  --text-tiny--line-height: 17px;
-  --text-caption: 14px;
-  --text-caption--line-height: 20px;
-  --text-body: 16px;
-  --text-body--line-height: 24px;
-  --text-subhead: 18px;
-  --text-subhead--line-height: 26px;
-  --text-title: 22px;
-  --text-title--line-height: 30px;
-  --text-headline: 30px;
-  --text-headline--line-height: 36px;
-  --text-main-title: 38px;
-  --text-main-title--line-height: 44px;
+  --text-mini: var(--kui-text-mini);
+  --text-mini--line-height: var(--kui-text-mini--line-height);
+  --text-xxs: var(--kui-text-xxs);
+  --text-xxs--line-height: var(--kui-text-xxs--line-height);
+  --text-tiny: var(--kui-text-tiny);
+  --text-tiny--line-height: var(--kui-text-tiny--line-height);
+  --text-caption: var(--kui-text-caption);
+  --text-caption--line-height: var(--kui-text-caption--line-height);
+  --text-body: var(--kui-text-body);
+  --text-body--line-height: var(--kui-text-body--line-height);
+  --text-subhead: var(--kui-text-subhead);
+  --text-subhead--line-height: var(--kui-text-subhead--line-height);
+  --text-title: var(--kui-text-title);
+  --text-title--line-height: var(--kui-text-title--line-height);
+  --text-headline: var(--kui-text-headline);
+  --text-headline--line-height: var(--kui-text-headline--line-height);
+  --text-main-title: var(--kui-text-main-title);
+  --text-main-title--line-height: var(--kui-text-main-title--line-height);
 
   /* Letter spacing — uppercase eyebrow labels */
   --tracking-eyebrow:      0.18em;
