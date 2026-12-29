@@ -761,7 +761,7 @@ export function App() {
           </Section>
 
           {/* ── Type scale ──────────────────────────────────────────────── */}
-          <Section id="type-scale" title="Type scale" description="The text steps, and the opt-in mobile scale for dense web apps (kaleido-ui/css/mobile-type).">
+          <Section id="type-scale" title="Type scale" description="The text steps, and the sizes they take below 640 px.">
             <TypeScaleGallery />
           </Section>
 

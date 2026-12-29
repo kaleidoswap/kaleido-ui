@@ -71,8 +71,37 @@ const animationTheme = Object.entries(animation)
   .map(([name, value]) => `  --animate-${name}: ${value};`)
   .join('\n')
 
-const typeScaleTheme = Object.entries(typeScale)
-  .map(([key, [size, lh]]) => `  --text-${key}: ${size};\n  --text-${key}--line-height: ${lh};`)
+type Scale = Record<string, readonly [string, string]>
+const kuiText = (scale: Scale, indent: string) =>
+  Object.entries(scale)
+    .map(([key, [size, lh]]) => `${indent}--kui-text-${key}: ${size};\n${indent}--kui-text-${key}--line-height: ${lh};`)
+    .join('\n')
+/** The steps that change below `sm`. */
+const mobileChanges = Object.fromEntries(
+  Object.entries(typeScaleMobile as Scale).filter(([key, step]) => step.join() !== (typeScale as Scale)[key].join()),
+)
+const typeNames = Object.keys(typeScale).flatMap((key) => [key, `${key}--line-height`])
+
+/**
+ * The step active at the current width. Plain custom properties rather than
+ * `@theme` ones, so Tailwind v3 has them too and a media query can switch them.
+ */
+const activeTypeScale = `/* ── Type scale: the step active at the current width ─────────────────────
+   Below the sm breakpoint the steps are typeScaleMobile. The text-* utilities
+   read these. Read them in your own CSS; do not assign them: to change a step
+   set --text-* (Tailwind v4) or --kui-v3-text-* (the v3 preset). */
+:root, :host {
+${kuiText(typeScale, '  ')}
+}
+
+@media not all and (min-width: ${breakpoint.sm}) {
+  :root, :host {
+${kuiText(mobileChanges, '    ')}
+  }
+}`
+
+const typeScaleTheme = Object.keys(typeScale)
+  .map((key) => `  --text-${key}: var(--kui-text-${key});\n  --text-${key}--line-height: var(--kui-text-${key}--line-height);`)
   .join('\n')
 
 const iconSizeTheme = Object.entries(iconSize)
@@ -372,6 +401,8 @@ ${brandThemeInline}
      light (.light). Inline so each utility resolves it on the element. */
 ${shadowInline}
 }
+
+${activeTypeScale}
 
 @theme {
   /* Network colors */
@@ -792,49 +823,21 @@ const brandCss = `/* AUTO-GENERATED — do not edit by hand.
 writeFileSync(BRAND_OUTPUT, brandCss)
 console.log(`✓ Generated ${BRAND_OUTPUT}`)
 
-// ── Opt-in mobile type scale — kaleido-ui/css/mobile-type ─────────────────
-type Scale = Record<string, readonly [string, string]>
-const kuiText = (scale: Scale, indent: string) =>
-  Object.entries(scale)
-    .map(([key, [size, lh]]) => `${indent}--kui-text-${key}: ${size};\n${indent}--kui-text-${key}--line-height: ${lh};`)
-    .join('\n')
-const mobileChanges = Object.fromEntries(
-  Object.entries(typeScaleMobile as Scale).filter(([key, step]) => step.join() !== (typeScale as Scale)[key].join()),
-)
-const typeNames = Object.keys(typeScale).flatMap((key) => [key, `${key}--line-height`])
-
+// ── kaleido-ui/css/mobile-type — kept for apps that already import it ─────
 const mobileTypeCss = `/* AUTO-GENERATED — do not edit by hand.
- * Source: scripts/generate-css.ts  ←  src/tokens/typography.ts
+ * Source: scripts/generate-css.ts
  * Regenerate: npm run generate:css
  *
- * kaleido-ui mobile type scale (opt-in). Import after kaleido-ui/css:
- *   @import "kaleido-ui/css";
- *   @import "kaleido-ui/css/mobile-type";
- *
- * Below the sm breakpoint the text-* utilities take typeScaleMobile.
- *
- * Precedence, weakest first: the default scale, this file (in @layer theme),
- * the app's own CSS outside any layer, an inline style on the root. An app
- * that sets --text-* itself builds on the active step, --kui-text-*:
- *   :root { --text-tiny: calc(var(--kui-text-tiny) * var(--density)); }
+ * Deprecated: kaleido-ui/css has the mobile type scale by default, so this
+ * import can go. It stays so that an app which added it for 0.2.32 still
+ * builds and renders the same, its --text-* overrides on Tailwind v3 included.
  */
-
-/* The active scale. Read these; override --text-* instead. */
-:root, :host {
-${kuiText(typeScale, '  ')}
-}
-
-@media not all and (min-width: ${breakpoint.sm}) {
-  :root, :host {
-${kuiText(mobileChanges, '    ')}
-  }
-}
 
 @layer theme {
   :root, :host {
 ${typeNames.map((name) => `    --text-${name}: var(--kui-text-${name});`).join('\n')}
 
-    /* What the Tailwind v3 preset's text-* utilities read. */
+    /* What the Tailwind v3 preset's text-* utilities read first. */
 ${typeNames.map((name) => `    --kui-v3-text-${name}: var(--text-${name});`).join('\n')}
   }
 }

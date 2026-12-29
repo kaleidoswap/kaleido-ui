@@ -23,9 +23,9 @@ export const typeScale = {
 } as const
 
 /**
- * The same steps for dense web apps on a phone (below `breakpoint.sm`): the
- * small ones grow to stay readable, the large ones shrink to give room back.
- * Opt-in through `kaleido-ui/css/mobile-type`; React Native does not use it.
+ * The same steps on a phone (below `breakpoint.sm`): the small ones grow to
+ * stay readable, the large ones shrink to give room back. `kaleido-ui/css`
+ * switches to it by itself; React Native does not use it.
  */
 export const typeScaleMobile = {
   ...typeScale,

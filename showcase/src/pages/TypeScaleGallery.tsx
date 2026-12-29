@@ -4,6 +4,7 @@ import {
   Card,
   CardContent,
   FilterChipGroup,
+  HorizontalScrollArea,
   MetricCard,
   Pager,
   RecordField,
@@ -21,10 +22,8 @@ import {
 import { typeScale, typeScaleMobile } from 'kaleido-ui/tokens'
 import { Demo } from './blocks'
 
-// kaleido-ui/css/mobile-type before and after. The scale switches on the
-// viewport's width, so each side is a real 375 px viewport: an iframe of this
-// showcase opened on TypeScalePreview, with and without the stylesheet
-// (`?type-scale=mobile`, read in main.tsx).
+// The scale switches on the viewport's width, so each side is a real viewport:
+// an iframe of this showcase opened on TypeScalePreview (read in main.tsx).
 
 const PREVIEW = '?preview=type-scale'
 const STEPS = Object.keys(typeScale) as (keyof typeof typeScale)[]
@@ -33,26 +32,28 @@ const px = ([size, line]: readonly [string, string]) => `${parseInt(size)} / ${p
 export function TypeScaleGallery() {
   return (
     <div className="flex flex-col gap-16">
-      <Demo title="Before and after at 375 px" use="The same dense page and the same classes; only the import differs.">
-        <div className="flex flex-wrap gap-8">
-          {[
-            { title: 'kaleido-ui/css', src: PREVIEW },
-            { title: '+ kaleido-ui/css/mobile-type', src: `${PREVIEW}&type-scale=mobile` },
-          ].map(({ title, src }) => (
-            <figure key={src} className="m-0">
-              <figcaption className="mb-3 font-mono text-caption text-muted-foreground">{title}</figcaption>
-              <iframe title={title} src={src} width={375} height={780} className="block max-w-none rounded-2xl border-0 shadow-card" />
-            </figure>
-          ))}
-        </div>
+      <Demo title="On both sides of 640 px" use="The same dense page and the same classes; only the width differs.">
+        <HorizontalScrollArea>
+          <div className="flex gap-8">
+            {[
+              { title: '375 px', width: 375 },
+              { title: '640 px', width: 640 },
+            ].map(({ title, width }) => (
+              <figure key={title} className="m-0 shrink-0">
+                <figcaption className="mb-3 font-mono text-caption text-muted-foreground">{title}</figcaption>
+                <iframe title={`Dense page at ${title}`} src={PREVIEW} width={width} height={780} className="block max-w-none rounded-2xl border-0 shadow-card" />
+              </figure>
+            ))}
+          </div>
+        </HorizontalScrollArea>
       </Demo>
-      <Demo title="Values" use="Font size / line height in px. The mobile column applies below 640 px.">
+      <Demo title="Values" use="Font size / line height in px.">
         <Table>
           <TableHeader>
             <TableRow>
               <TableHead>Step</TableHead>
-              <TableHead>Default</TableHead>
-              <TableHead>Mobile</TableHead>
+              <TableHead>640 px and up</TableHead>
+              <TableHead>Below 640 px</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
