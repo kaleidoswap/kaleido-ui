@@ -14,6 +14,8 @@ export interface WalletAssetListItem {
   balanceVisible?: boolean
   accentColor?: string
   status?: StatusType
+  /** Replaces the state badge's label, e.g. `Confirming 1/3`. Needs `status`. */
+  statusLabel?: string
   onClick?: () => void
 }
 
@@ -122,6 +124,7 @@ export function WalletAssetList({
           balanceVisible={item.balanceVisible}
           accentColor={item.accentColor}
           status={item.status}
+          statusLabel={item.statusLabel}
           onClick={item.onClick}
         />
       ))}

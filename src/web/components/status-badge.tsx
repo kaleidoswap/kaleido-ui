@@ -5,10 +5,12 @@ export type StatusType = 'success' | 'pending' | 'failed' | 'completed' | 'error
 
 interface StatusBadgeProps {
   status: StatusType
+  /** Replaces the default English label, e.g. a translation or a progress count. */
+  label?: string
   className?: string
 }
 
-export function StatusBadge({ status, className }: StatusBadgeProps) {
+export function StatusBadge({ status, label: labelOverride, className }: StatusBadgeProps) {
   // No border ring — status pills separate from the card by bg tint alone
   // (DESIGN.md coherence: surfaces layer by background, not ad-hoc borders).
   const config: Record<StatusType, { color: string; bg: string; icon: IconName; label: string }> = {
@@ -44,7 +46,8 @@ export function StatusBadge({ status, className }: StatusBadgeProps) {
     },
   }
 
-  const { color, bg, icon, label } = config[status]
+  const { color, bg, icon, label: defaultLabel } = config[status]
+  const label = labelOverride ?? defaultLabel
 
   return (
     <div
