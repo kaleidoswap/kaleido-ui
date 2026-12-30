@@ -1018,6 +1018,16 @@ export function App() {
                 onClick={() => {}}
               />
               <AssetCard
+                ticker="USDT"
+                name="Tether USD (arriving)"
+                displayBalance="250.00"
+                networks={['RGB20']}
+                accentColor="#26A17B"
+                status="pending"
+                statusLabel="Confirming 1/3"
+                onClick={() => {}}
+              />
+              <AssetCard
                 ticker="BTC"
                 name="Bitcoin (hidden)"
                 displayBalance="0.05000000"
