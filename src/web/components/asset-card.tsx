@@ -23,6 +23,8 @@ export interface AssetCardProps {
   accentColor?: string
   /** Optional state badge for assets that are present but not currently spendable. */
   status?: StatusType
+  /** Replaces the state badge's label, e.g. `Confirming 1/3`. Needs `status`. */
+  statusLabel?: string
   /** Whether the asset is yield generating */
   isYielding?: boolean
   onClick?: () => void
@@ -38,6 +40,7 @@ export function AssetCard({
   balanceVisible = true,
   accentColor,
   status,
+  statusLabel,
   isYielding,
   onClick,
   className,
@@ -94,7 +97,11 @@ export function AssetCard({
             </div>
           </div>
         </div>
-        <div className="flex min-w-0 max-w-[45%] flex-col items-end text-right">
+        <div className={cn(
+            'flex min-w-0 flex-col items-end text-right',
+            // A custom label is longer than "Pending": let the name truncate first.
+            status && statusLabel ? 'max-w-[60%]' : 'max-w-[45%]'
+          )}>
           <p
             className="max-w-full truncate font-bold text-subhead tabular-nums tracking-tight text-foreground transition-colors group-hover:opacity-90"
             title={shown}
@@ -102,7 +109,7 @@ export function AssetCard({
             {displayShown}
           </p>
           <div className="mt-0.5 flex min-h-6 items-center justify-end gap-1">
-            {status && <StatusBadge status={status} />}
+            {status && <StatusBadge status={status} label={statusLabel} className={statusLabel && 'shrink-0 whitespace-nowrap'} />}
             {status && ticker && <span className="text-tiny text-muted-foreground">·</span>}
             {showYield && (
               <div title="Yield Generating Asset" className="text-success-fg/90 flex items-center justify-center bg-success/10 rounded-full p-0.5">
